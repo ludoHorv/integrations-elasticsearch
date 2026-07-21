@@ -1,0 +1,2 @@
+dtlpy>=1.90.0
+elasticsearch>=9,<10

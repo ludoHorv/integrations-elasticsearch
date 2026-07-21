@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "name": "elasticsearch-demo",
+  "displayName": "Elasticsearch Demo",
+  "description": "Search dataset images via Elasticsearch",
+  "scope": "project",
+  "components": {
+    "panels": [
+      {
+        "name": "elasticsearch_integration",
+        "supportedSlots": [
+          {
+            "type": "datasetBrowser",
+            "configuration": {
+              "layout": {
+                "rightBarView": "default"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "toolbars": [
+      {
+        "name": "elasticsearch_integration",
+        "displayName": "Elasticsearch Integration",
+        "invoke": {
+          "type": "panel",
+          "namespace": "elasticsearch_integration"
+        },
+        "location": "datasetBrowserTab"
+      }
+    ]
+  }
+}

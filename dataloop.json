@@ -1,0 +1,92 @@
+{
+  "version": "0.0.1",
+  "name": "Elasticsearch Demo",
+  "displayName": "Elasticsearch Demo",
+  "description": "Elasticsearch integration demo",
+  "scope": "project",
+  "components": {
+    "panels": [
+      {
+        "name": "elasticsearch_integration",
+        "supportedSlots": [
+          {
+            "type": "datasetBrowser",
+            "configuration": {
+              "layout": {
+                "rightBarView": "default"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "toolbars": [
+      {
+        "name": "elasticsearch_integration",
+        "displayName": "Elasticsearch Demo",
+        "invoke": {
+          "type": "panel",
+          "namespace": "elasticsearch_integration"
+        },
+        "location": "datasetBrowserTab"
+      }
+    ],
+    "modules": [
+      {
+        "name": "elasticsearch_integration",
+        "entryPoint": "scripts/main.py",
+        "className": "Runner",
+        "integrations": ["elasticsearchApiKey", "dl-gemini-api-key"],
+        "initInputs": [],
+        "config": {
+          "isCustomServer": true
+        },
+        "functions": [
+          {
+            "name": "run",
+            "output": [],
+            "input": []
+          }
+        ]
+      }
+    ],
+    "integrations": [
+      {
+        "to": "Elasticsearch",
+        "key": "elasticsearchApiKey",
+        "env": "ELASTIC_API_KEY",
+        "type": "key_value",
+        "description": "Elastic Search api key",
+        "displayName": "ES api key"
+      },
+      {
+        "to": "Google",
+        "key": "dl-gemini-api-key",
+        "env": "DL_GOOGLE_API_KEY",
+        "type": "key_value",
+        "description": "Google api key",
+        "displayName": "Google api key"
+      }
+    ],
+    "services": [
+      {
+        "name": "elasticsearch-integration",
+        "moduleName": "elasticsearch_integration",
+        "panelNames": ["elasticsearch_integration"],
+        "runtime": {
+          "podType": "regular-xs",
+          "numReplicas": 1,
+          "concurrency": 1,
+          "runnerImage": "gcr.io/viewo-g/piper/agent/cpu/elastic-search:0.0.1",
+          "autoscaler": {
+            "minReplicas": 1,
+            "maxReplicas": 1
+          },
+          "preemptible": false,
+          "executionTimeout": 3600
+        },
+        "maxAttempts": 3
+      }
+    ]
+  }
+}

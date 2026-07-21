@@ -1,0 +1,95 @@
+{
+  "displayName": "Elasticsearch Integration",
+  "name": "elasticsearch-integration",
+  "description": "Export Dataloop image embeddings to Elasticsearch",
+  "scope": "project",
+  "version": "0.0.1",
+  "attributes": {
+    "Provider": "Elastic",
+    "Category": "Application",
+    "License": "Apache 2.0",
+    "Media Type": ["Image"],
+    "Application Type": ["Pipeline Node"]
+  },
+  "components": {
+    "pipelineNodes": [
+      {
+        "invoke": {
+          "type": "function",
+          "namespace": "elasticsearch-integ-service.elasticsearch-integ-module.dataloop_to_elasticsearch"
+        },
+        "name": "Export to Elasticsearch",
+        "categories": ["Elasticsearch"],
+        "displayName": "Export to Elasticsearch",
+        "description": "Index dataset image embeddings and descriptions into Elasticsearch",
+        "scope": "project",
+        "configuration": {
+          "fields": [
+            {
+              "name": "name",
+              "title": "Node Name",
+              "props": {
+                "title": true,
+                "type": "string",
+                "default": "Export to Elasticsearch",
+                "required": true,
+                "placeholder": "Insert node name"
+              },
+              "rules": [{ "type": "required", "effect": "error" }],
+              "widget": "dl-input"
+            }
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "name": "elasticsearch-integ-module",
+        "entryPoint": "elasticsearch_base.py",
+        "className": "ElasticsearchBase",
+        "computeConfig": "elasticsearch-integ-service",
+        "integrations": ["elasticsearchApiKey"],
+        "functions": [
+          {
+            "name": "dataloop_to_elasticsearch",
+            "input": [
+              { "type": "String", "name": "dataset_id" },
+              { "type": "String", "name": "feature_set_id" },
+              { "type": "String", "name": "host" }
+            ],
+            "output": [{ "type": "Json", "name": "summary" }],
+            "displayIcon": "icon-dl-search"
+          }
+        ]
+      }
+    ],
+    "integrations": [
+      {
+        "to": "Elasticsearch",
+        "key": "elasticsearchApiKey",
+        "env": "ELASTIC_API_KEY",
+        "type": "key_value",
+        "description": "Elastic Search api key",
+        "displayName": "ES api key"
+      }
+    ],
+    "computeConfigs": [
+      {
+        "name": "elasticsearch-integ-service",
+        "moduleName": "elasticsearch-integ-module",
+        "runtime": {
+          "podType": "regular-m",
+          "runnerImage": "gcr.io/viewo-g/piper/agent/cpu/elastic-search:0.0.1",
+          "numReplicas": 1,
+          "concurrency": 1,
+          "autoscaler": {
+            "type": "rabbitmq",
+            "minReplicas": 0,
+            "maxReplicas": 2,
+            "queueLength": 10
+          }
+        }
+      }
+    ]
+  }
+}
